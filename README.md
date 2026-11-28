@@ -20,9 +20,10 @@ This repository contains the code and data for the AbPilot model, a diffusion-ba
 
 ## Usage
 1. Training
-  ```bash
-  python main.py --run train --checkpoint output/model/checkpoints/last.ckpt
+   ```bash
+   python main.py --run train --checkpoint output/model/checkpoints/last.ckpt
 
+2. Inference:
 2. Inference
-  ```bash
-  python main.py --run generate --checkpoint output/model/checkpoints/last.ckpt --num_samples 100
+   ```bash
+   python main.py --run generate --checkpoint output/model/checkpoints/last.ckpt --num_samples 100
