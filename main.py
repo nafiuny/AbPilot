@@ -60,7 +60,7 @@ def main(args):
             restart_model = None
             
     if args.run == 'train':
-        model = HBindAbLight(
+        model = AbPilot(
             antibody_model_name=args.antibody_model_name,
             antigen_model_name=args.antigen_model_name,
             cache=args.cache,
@@ -93,7 +93,7 @@ def main(args):
             log.info(f'The model checkpoint was not found, cannot do testing')
             return
 
-        model = HBindAbLight.load_from_checkpoint(
+        model = AbPilot.load_from_checkpoint(
             restart_model,
             strict=False
         )
@@ -112,19 +112,19 @@ def main(args):
             log.info(f'The model checkpoint was not found, cannot do inference')
             return
 
-        model = HBindAbLight.load_from_checkpoint(restart_model, strict=False)
+        model = AbPilot.load_from_checkpoint(restart_model, strict=False)
         model.eval()
         model = model.to("cuda")
         
-        antibody_seq = args.single_input
-        light_seq = args.single_input_light
+        heavy_seq = args.heavy_seq
+        light_seq = args.light_seq
         antigen_seq = args.antigen_seq
                 
         fasta_path = os.path.join(args.root_dir, args.exp_dir, "generate.fasta")
         os.makedirs(os.path.dirname(fasta_path), exist_ok=True)
 
         model.generate_fasta(
-            heavy_seq=antibody_seq,
+            heavy_seq=heavy_seq,
             light_seq=light_seq,
             antigen_seq=antigen_seq,
             fasta_path=fasta_path,
@@ -144,8 +144,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='Arguments for AbPilot')
     parser.add_argument("--run", type=str, default='generate', choices=['train', 'test', 'generate'], help="Run mode: train, test, or generate")
     parser.add_argument("--loging_level", choices=["debug", "info"], default="info", help="logging level")
-    parser.add_argument("--single_input", type=str, default='EVQLVESGGGLIQPGGSLRLSCAASGFIVSRNYMIWVRQAPGKGLEWVSVIYSGGSTFYADSVKGRFTISRDNSKNTLYLQMNSLRAEDTAVYYC************WGQGTLVTVSS',help="Heavy chain sequence with * for CDR positions")
-    parser.add_argument("--single_input_light", type=str, default='EIVLTQSPGTLSLSPGERATLSCRASQSISSSYLAWYQQKPGQAPRLLIYGATSRATGTPDRFSGSGSGTDFTLTINRLEPEDFAVYYCQQYGSSPGYTFGQGTKLEIKR', help="Light chain sequence")
+    parser.add_argument("--heavy_seq", type=str, default='EVQLVESGGGLIQPGGSLRLSCAASGFIVSRNYMIWVRQAPGKGLEWVSVIYSGGSTFYADSVKGRFTISRDNSKNTLYLQMNSLRAEDTAVYYC************WGQGTLVTVSS',help="Heavy chain sequence with * for CDR positions")
+    parser.add_argument("--light_seq", type=str, default='EIVLTQSPGTLSLSPGERATLSCRASQSISSSYLAWYQQKPGQAPRLLIYGATSRATGTPDRFSGSGSGTDFTLTINRLEPEDFAVYYCQQYGSSPGYTFGQGTKLEIKR', help="Light chain sequence")
     parser.add_argument("--antigen_seq", type=str, default='NLCPFGEVFNATRFASVYAWNRKRISNCVADYSVLYNSASFSTFKCYGVSPTKLNDLCFTNVYADSFVIRGDEVRQIAPGQTGKIADYNYKLPDDFTGCVIAWNSNNLDSKVGGNYNYRYRLFRKSNLKPFERDISTEIYQAGSKPCNGVEGFNCYFPLQSYGFQPTNGVGYQPYRVVVLSFELLHAPATVCGPKK', help="Antigen sequence")
     
     # ============================================================
