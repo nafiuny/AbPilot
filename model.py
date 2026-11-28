@@ -384,7 +384,7 @@ class ESM2Scorer(metaclass=Singleton):
 
 
 # =========================================================
-# AbPilot V24 - Main Model
+# AbPilot - Main Model
 # =========================================================
 class AbPilot(pl.LightningModule):
     def __init__(self, antibody_model_name, antigen_model_name, cache, lr, num_samples, T=40):
